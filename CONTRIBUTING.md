@@ -5,7 +5,7 @@ npm ci
 node gen.mjs             # rewrites the grammar from `kova doc --json`
 node check.mjs [DIR...]  # the grammar is current; Kova code in `kova doc` and .kova files under DIR highlight cleanly
 npm test                 # the bundled extension in headless VS Code with a temporary profile
-npm run package          # kova-VERSION.vsix; `code --install-extension` it to try it
+npm run package          # vscode-kova-VERSION.vsix; `code --install-extension` it to try it
 ```
 
 The grammar tools use `$KOVA` or `kova` on the PATH. `npm test` runs against a stub and, if that compiler lists `lsp` in its help, the real server. Set `$CODE` to the VS Code executable; otherwise the tests use `/usr/share/code/code` if present or download VS Code through `@vscode/test-electron`. Both tests and packaging bundle `extension.js` and the language client into `dist/extension.cjs`.

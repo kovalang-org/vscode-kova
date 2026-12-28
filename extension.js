@@ -15,7 +15,7 @@ const saveBudget = 900, formatReserve = 250;
 function formatOnSave(scope) {
   const editor = vscode.workspace.getConfiguration("editor", scope);
   const formatter = editor.get("defaultFormatter");
-  return editor.get("formatOnSave") && editor.get("formatOnSaveMode") === "file" && (!formatter || formatter === "kovalang.kova");
+  return editor.get("formatOnSave") && editor.get("formatOnSaveMode") === "file" && (!formatter || formatter === "kovalang.vscode-kova");
 }
 
 async function current(document, token, request, step, deadline) {

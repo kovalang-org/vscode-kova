@@ -358,7 +358,7 @@ const trustTests = {
 };
 export async function run() {
   const say = (line) => appendFileSync(process.env.KOVA_TEST_REPORT, `${line}\n`);
-  await vscode.extensions.getExtension("kovalang.kova").activate();
+  await vscode.extensions.getExtension("kovalang.vscode-kova").activate();
   let failed = 0;
   const suites = {
     untrusted: trustTests,

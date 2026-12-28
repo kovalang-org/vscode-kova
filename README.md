@@ -1,6 +1,6 @@
 # Kova for VS Code
 
-Install the extension from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=kovalang.kova), or run `code --install-extension kovalang.kova`.
+Install the extension from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=kovalang.vscode-kova), or run `code --install-extension kovalang.vscode-kova`.
 
 It needs Kova 0.3.2 or later: [install it](https://kovalang.org) and check that `kova help` lists `lsp`. Put `kova` on your PATH or set `kova.path` to the executable’s absolute path in VS Code **User Settings**. A workspace cannot choose the executable.
 

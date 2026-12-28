@@ -1,6 +1,6 @@
 {
-  "name": "kova",
-  "displayName": "Kova",
+  "name": "vscode-kova",
+  "displayName": "Kova Language",
   "description": "Kova highlighting, live diagnostics, quick fixes, formatting and tests",
   "version": "0.3.0",
   "publisher": "kovalang",

@@ -1,0 +1,41 @@
+{
+  "name": "Kova diagnostics",
+  "scopeName": "text.kova-diagnostics",
+  "patterns": [
+    {
+      "match": "^(\\S+:\\d+:\\d+:) (error|warning|note)(?:(\\[)([\\w-]+)(\\]))?(:)(.*)$",
+      "captures": {
+        "1": { "name": "entity.name.filename.diagnostic" },
+        "2": { "patterns": [
+          { "match": "error", "name": "markup.error.diagnostic" },
+          { "match": "warning", "name": "markup.warning.diagnostic" },
+          { "match": "note", "name": "markup.fix.diagnostic" }
+        ] },
+        "3": { "name": "markup.code.diagnostic" },
+        "4": { "name": "markup.code.diagnostic" },
+        "5": { "name": "markup.code.diagnostic" },
+        "7": { "patterns": [{ "include": "#inline-code" }] }
+      }
+    },
+    {
+      "match": "^(  (?:fix|note):)(.*)$",
+      "captures": {
+        "1": { "name": "markup.fix.diagnostic" },
+        "2": { "patterns": [{ "include": "#inline-code" }] }
+      }
+    },
+    { "match": "^ +[\\^~]+ *$", "name": "markup.caret.diagnostic" },
+    {
+      "match": "^    (.*)$",
+      "captures": { "1": { "patterns": [{ "include": "source.kova" }] } }
+    },
+    { "match": "^\\d+ (?:errors?|warnings?)(?:, \\d+ warnings?)?$|^exit: \\d+$", "name": "comment.summary.diagnostic" },
+    { "match": "^\\$ .*$", "name": "comment.summary.diagnostic" }
+  ],
+  "repository": {
+    "inline-code": {
+      "match": "`[^`]*`",
+      "name": "markup.inline.raw.diagnostic"
+    }
+  }
+}

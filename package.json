@@ -1,0 +1,142 @@
+{
+  "name": "kova",
+  "displayName": "Kova",
+  "description": "Kova highlighting, live diagnostics, quick fixes, formatting and tests",
+  "version": "0.3.0",
+  "publisher": "kovalang",
+  "private": true,
+  "type": "module",
+  "main": "./dist/extension.cjs",
+  "icon": "icons/kova.png",
+  "license": "MIT",
+  "homepage": "https://kovalang.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kovalang-org/vscode-kova.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters"
+  ],
+  "files": [
+    "LICENSE",
+    "dist/extension.cjs",
+    "THIRD_PARTY_NOTICES.txt",
+    "icons",
+    "language-configuration.json",
+    "syntaxes"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Kova code is highlighted; `kova` runs only in a trusted workspace.",
+      "restrictedConfigurations": [
+        "kova.path"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Kova code is highlighted; `kova` runs only on files on disk."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "kova",
+        "aliases": [
+          "Kova"
+        ],
+        "extensions": [
+          ".kova"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "dark": "./icons/kova-icon-dark.svg",
+          "light": "./icons/kova-icon-light.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kova",
+        "scopeName": "source.kova",
+        "path": "./syntaxes/kova.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Kova",
+      "properties": {
+        "kova.path": {
+          "type": "string",
+          "default": "kova",
+          "scope": "machine",
+          "description": "The kova binary (User Settings only): a name on the PATH, or an absolute path."
+        },
+        "kova.target": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "scope": "window",
+          "markdownDescription": "Target for `kova lsp`, as in `--target`. Leave unset for this machine."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[kova]": {
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": { "source.fixAll.kova": "explicit" },
+        "editor.detectIndentation": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4
+      }
+    },
+    "commands": [
+      {
+        "command": "kova.restart",
+        "category": "Kova",
+        "title": "Restart Language Server",
+        "enablement": "isWorkspaceTrusted"
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "kova",
+        "owner": "kova",
+        "source": "kova",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(\\S.*?):(\\d+):(\\d+): (error|warning)\\[([\\w-]+)\\]: (.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "gen": "node gen.mjs",
+    "check": "node check.mjs",
+    "test": "npm run vscode:prepublish && node test/run.mjs",
+    "package": "npx --yes @vscode/vsce package --no-dependencies",
+    "vscode:prepublish": "esbuild extension.js --bundle --external:vscode --platform=node --minify --outfile=dist/extension.cjs"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "shiki": "^4.6.0",
+    "vscode-jsonrpc": "^10.0.2",
+    "vscode-languageclient": "^12.0.0"
+  }
+}

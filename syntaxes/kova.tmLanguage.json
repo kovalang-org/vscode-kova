@@ -1,0 +1,690 @@
+{
+  "name": "Kova",
+  "scopeName": "source.kova",
+  "fileTypes": [
+    "kova"
+  ],
+  "patterns": [
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#mark"
+        },
+        {
+          "include": "#test-name"
+        },
+        {
+          "include": "#raw-fenced-string"
+        },
+        {
+          "include": "#raw-string"
+        },
+        {
+          "include": "#fenced-string"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#char"
+        },
+        {
+          "include": "#import"
+        },
+        {
+          "match": "\\bc(?=\\s+(?:fn|struct|const)\\b)",
+          "name": "storage.modifier.kova"
+        },
+        {
+          "match": "\\bjs(?=\\s+fn\\b)",
+          "name": "storage.modifier.kova"
+        },
+        {
+          "include": "#fn-head"
+        },
+        {
+          "match": "(?:^\\s*|(?<=pub )|(?<=export ))\\btype(?=\\s+\\w+)",
+          "name": "storage.type.kova"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#mutating-call"
+        },
+        {
+          "include": "#capability"
+        },
+        {
+          "include": "#namespace"
+        },
+        {
+          "include": "#type"
+        },
+        {
+          "include": "#clone"
+        },
+        {
+          "include": "#call"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        },
+        {
+          "include": "#identifier"
+        },
+        {
+          "match": "\\S",
+          "name": "invalid.illegal.character.kova"
+        }
+      ]
+    },
+    "comment": {
+      "match": "(//).*$",
+      "name": "comment.line.double-slash.kova",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.kova"
+        }
+      }
+    },
+    "mark": {
+      "match": "(#)([a-z_]\\w*)",
+      "name": "meta.decorator.kova",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.decorator.kova"
+        },
+        "2": {
+          "name": "entity.name.function.decorator.kova"
+        }
+      }
+    },
+    "raw-fenced-string": {
+      "begin": "\\br((?:#)*)\"\"\"",
+      "end": "\"\"\"\\1",
+      "name": "string.quoted.double.fenced.raw.kova",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.kova"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.kova"
+        }
+      },
+      "patterns": []
+    },
+    "raw-string": {
+      "begin": "\\br((?:#)*)\"",
+      "end": "\"\\1|$",
+      "name": "string.quoted.double.raw.kova",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.kova"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.kova"
+        }
+      },
+      "patterns": []
+    },
+    "fenced-string": {
+      "begin": "(\"{3,})",
+      "end": "\\1(?!\")",
+      "name": "string.quoted.double.fenced.kova",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.kova"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.kova"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#escape"
+        },
+        {
+          "include": "#interpolation"
+        }
+      ]
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"|$",
+      "name": "string.quoted.double.kova",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.kova"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.kova"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#escape"
+        },
+        {
+          "include": "#interpolation"
+        }
+      ]
+    },
+    "test-name": {
+      "begin": "\\b(test)\\s+(?=\"(?!\"\"))",
+      "end": "(?<=\")|$",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.kova"
+        }
+      },
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"|$",
+          "name": "string.quoted.double.kova",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.begin.kova"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.kova"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#escape"
+            }
+          ]
+        }
+      ]
+    },
+    "char": {
+      "begin": "'",
+      "end": "'|$",
+      "name": "string.quoted.single.kova",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.kova"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.kova"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#escape"
+        }
+      ]
+    },
+    "escape": {
+      "patterns": [
+        {
+          "match": "\\\\(?:[nrt0\\\\\"'$]|x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f]{1,6}\\})",
+          "name": "constant.character.escape.kova"
+        },
+        {
+          "match": "\\\\.",
+          "name": "invalid.illegal.escape.kova"
+        }
+      ]
+    },
+    "interpolation": {
+      "begin": "\\$\\{(?=.*\\})",
+      "end": "\\}|$",
+      "name": "meta.interpolation.kova",
+      "contentName": "source.kova.embedded",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.template-expression.begin.kova"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.template-expression.end.kova"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#brackets"
+        },
+        {
+          "include": "#format-spec"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "brackets": {
+      "patterns": [
+        {
+          "begin": "\\{",
+          "end": "\\}|$",
+          "patterns": [
+            {
+              "include": "#brackets"
+            },
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "begin": "\\(",
+          "end": "\\)|$",
+          "patterns": [
+            {
+              "include": "#brackets"
+            },
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "begin": "\\[",
+          "end": "\\]|$",
+          "patterns": [
+            {
+              "include": "#brackets"
+            },
+            {
+              "include": "#code"
+            }
+          ]
+        }
+      ]
+    },
+    "format-spec": {
+      "match": "(?<!:)(:)(?!:)([^}]*)",
+      "captures": {
+        "1": {
+          "name": "punctuation.separator.format.kova"
+        },
+        "2": {
+          "name": "constant.other.format-spec.kova"
+        }
+      }
+    },
+    "import": {
+      "begin": "\\b(import)\\b",
+      "end": "$",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.kova"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "match": "\\bas\\b",
+          "name": "keyword.operator.as.kova"
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*\\b",
+          "name": "entity.name.namespace.kova"
+        },
+        {
+          "match": "::",
+          "name": "punctuation.separator.namespace.kova"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "fn-head": {
+      "begin": "\\b(fn|iterator)\\b",
+      "end": "(?=[{})=])|(?=,\\s*[a-z_]\\w*\\s*:(?!:))|$",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.function.kova"
+        }
+      },
+      "name": "meta.function.kova",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#parameters"
+        },
+        {
+          "match": "\\b([A-Z]\\w*)(\\.)([a-z_]\\w*)(?=\\s*[(<])",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.kova"
+            },
+            "2": {
+              "name": "punctuation.accessor.kova"
+            },
+            "3": {
+              "name": "entity.name.function.kova"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\))(?:(->)|(\\.))([a-z_]\\w*)(?=\\s*[(<])",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.arrow.mutating.kova"
+            },
+            "2": {
+              "name": "punctuation.accessor.kova"
+            },
+            "3": {
+              "name": "entity.name.function.kova"
+            }
+          }
+        },
+        {
+          "match": "\\b[a-z_]\\w*(?=\\s*[(<])",
+          "name": "entity.name.function.kova"
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "parameters": {
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.kova"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.kova"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "match": "\\b([a-z_]\\w*)\\s*(:)(?!:)(?=\\s*(?:(?:mut|own)\\s+)?\\b(?:(std)(::))?(Io|Cpu)\\b(?!::))",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.capability.kova"
+            },
+            "2": {
+              "name": "punctuation.separator.colon.kova"
+            }
+          }
+        },
+        {
+          "match": "\\b([a-z_]\\w*)\\s*(:)(?!:)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.kova"
+            },
+            "2": {
+              "name": "punctuation.separator.colon.kova"
+            }
+          }
+        },
+        {
+          "include": "#code"
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "\\b(?:try)\\b",
+          "name": "keyword.control.try.kova"
+        },
+        {
+          "match": "\\b(?:unreachable|panic)\\b",
+          "name": "keyword.control.panic.kova"
+        },
+        {
+          "match": "\\b(?:taskgroup|continue|become|return|break|match|spawn|yield|else|hold|lock|for|if|in)\\b",
+          "name": "keyword.control.kova"
+        },
+        {
+          "match": "\\b(?:implements|interface|iterator|extends|import|struct|const|enum|test|let|var|fn)\\b",
+          "name": "storage.type.kova"
+        },
+        {
+          "match": "\\b(?:mut|own)\\b",
+          "name": "storage.modifier.mode.kova"
+        },
+        {
+          "match": "\\b(?:indirect|export|packed|unsafe|pub)\\b",
+          "name": "storage.modifier.kova"
+        },
+        {
+          "match": "\\b(?:false|null|true)\\b",
+          "name": "constant.language.kova"
+        },
+        {
+          "match": "\\b(?:Self)\\b",
+          "name": "entity.name.type.kova"
+        },
+        {
+          "match": "\\b(?:as)\\b",
+          "name": "keyword.operator.as.kova"
+        },
+        {
+          "match": "\\b(?:debug_print)\\b",
+          "name": "support.function.builtin.kova"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "\\b(\\d[\\d_]*(?:\\.\\d[\\d_]*)?)(h|min|s|ms|us|ns)\\b",
+          "captures": {
+            "1": {
+              "name": "constant.numeric.decimal.kova"
+            },
+            "2": {
+              "name": "keyword.other.unit.kova"
+            }
+          }
+        },
+        {
+          "match": "\\b0[xob][0-9A-Fa-f_]+\\b",
+          "name": "constant.numeric.integer.kova"
+        },
+        {
+          "match": "\\b\\d[\\d_]*(?:\\.\\d[\\d_]*)?(?:[eE][+-]?\\d[\\d_]*)?\\b",
+          "name": "constant.numeric.decimal.kova"
+        },
+        {
+          "match": "\\b\\d\\w*",
+          "name": "constant.numeric.kova"
+        }
+      ]
+    },
+    "mutating-call": {
+      "match": "(->)\\s*([a-z_]\\w*)(?=\\s*\\(|<(?![\\s=])(?:[^<>()]|<(?:[^<>()]|<[^<>()]*>)*>)*>\\s*\\()",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.arrow.mutating.kova"
+        },
+        "2": {
+          "name": "entity.name.function.mutating.kova"
+        }
+      }
+    },
+    "capability": {
+      "match": "\\b(?:(std)(::))?(Io|Cpu)\\b(?!::)",
+      "captures": {
+        "1": {
+          "name": "entity.name.namespace.capability.kova"
+        },
+        "2": {
+          "name": "punctuation.separator.namespace.capability.kova"
+        },
+        "3": {
+          "name": "entity.name.type.capability.kova"
+        }
+      }
+    },
+    "clone": {
+      "match": "(?<=\\.)clone(?=\\s*\\()",
+      "name": "entity.name.function.call.clone.kova"
+    },
+    "namespace": {
+      "match": "\\b([a-z_]\\w*)(::)",
+      "captures": {
+        "1": {
+          "name": "entity.name.namespace.kova"
+        },
+        "2": {
+          "name": "punctuation.separator.namespace.kova"
+        }
+      }
+    },
+    "type": {
+      "patterns": [
+        {
+          "match": "\\b(?:isize|usize|bool|f32|f64|i16|i32|i64|u16|u32|u64|i8|u8)\\b",
+          "name": "support.type.primitive.kova"
+        },
+        {
+          "match": "\\b[A-Z][A-Z0-9_]+\\b",
+          "name": "constant.other.kova"
+        },
+        {
+          "match": "\\b[A-Z]\\w*\\b",
+          "name": "entity.name.type.kova"
+        }
+      ]
+    },
+    "call": {
+      "match": "\\b[a-z_]\\w*(?=\\s*\\(|<(?![\\s=])(?:[^<>()]|<(?:[^<>()]|<[^<>()]*>)*>)*>\\s*\\()",
+      "name": "entity.name.function.call.kova"
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "->",
+          "name": "keyword.operator.arrow.mutating.kova"
+        },
+        {
+          "match": "=>",
+          "name": "keyword.operator.arrow.kova"
+        },
+        {
+          "match": "\\.\\.[<=]|\\.\\.\\.?",
+          "name": "keyword.operator.range.kova"
+        },
+        {
+          "match": "\\.\\*",
+          "name": "keyword.operator.dereference.kova"
+        },
+        {
+          "match": "(?<=\\w)<(?=[\\w?\\[])|(?<=[\\w>\\]?])>(?!=)",
+          "name": "punctuation.definition.typeparameters.kova"
+        },
+        {
+          "match": "[+\\-*]%=?",
+          "name": "keyword.operator.arithmetic.wrapping.kova"
+        },
+        {
+          "match": "==|!=|<=|>=",
+          "name": "keyword.operator.comparison.kova"
+        },
+        {
+          "match": "<<=|>>=|[+\\-*/%&|^]=",
+          "name": "keyword.operator.assignment.compound.kova"
+        },
+        {
+          "match": "&&|\\|\\|",
+          "name": "keyword.operator.logical.kova"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.kova"
+        },
+        {
+          "match": "<<|>>|[<>]|[&|^~]",
+          "name": "keyword.operator.kova"
+        },
+        {
+          "match": "\\+\\+|--|\\*\\*|[+\\-*/%]",
+          "name": "keyword.operator.arithmetic.kova"
+        },
+        {
+          "match": "\\?\\?|[!?]",
+          "name": "keyword.operator.kova"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "::",
+          "name": "punctuation.separator.namespace.kova"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.kova"
+        },
+        {
+          "match": ";",
+          "name": "invalid.illegal.semicolon.kova"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.kova"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.kova"
+        },
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.kova"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.kova"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.kova"
+        }
+      ]
+    },
+    "identifier": {
+      "match": "\\b[a-z_]\\w*\\b",
+      "name": "variable.other.kova"
+    }
+  }
+}

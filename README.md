@@ -2,7 +2,7 @@
 
 Install the extension from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=kovalang.vscode-kova), or run `code --install-extension kovalang.vscode-kova`.
 
-It needs Kova 0.3.2 or later: [install it](https://kovalang.org) and check that `kova help` lists `lsp`. Put `kova` on your PATH or set `kova.path` to the executable’s absolute path in VS Code **User Settings**. A workspace cannot choose the executable.
+[Install Kova 0.4.0](https://kovalang.org) and check that `kova help` lists `lsp`. If you already have Kova, the extension works with 0.3.2 or later. Put `kova` on your PATH or set `kova.path` to the executable’s absolute path in VS Code **User Settings**. A workspace cannot choose the executable.
 
 Open a `.kova` file. In an untrusted workspace you get highlighting only. In a trusted workspace one language server checks all folders in the window, including unsaved edits.
 
